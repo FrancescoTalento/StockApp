@@ -1,3 +1,7 @@
+using Api.Models;
+using Services;
+using ServicesContracts.Interfaces;
+
 namespace Api
 {
     public class Program
@@ -6,9 +10,20 @@ namespace Api
         {
             var builder = WebApplication.CreateBuilder(args);
             
+            builder.Services.AddControllersWithViews();
             builder.Services.AddHttpClient();
 
-            
+            builder.Services.Configure<TradingOptions>(
+                builder.Configuration.GetSection("TradingOptions")
+                );
+            builder.Services.Configure<FinHubApiOptions>(
+               builder.Configuration.GetSection("FinHubApiOptions")
+               );
+
+
+            builder.Services.AddScoped<IFinnhubService, FinnhubService>();
+            builder.Services.AddScoped<IStocksService, StockService>();
+
             var app = builder.Build();
             app.UseStaticFiles();
             app.UseRouting();

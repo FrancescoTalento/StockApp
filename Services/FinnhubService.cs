@@ -41,7 +41,7 @@ namespace Services
 
             if (content is null) { throw new Exception("Nothing Found from server of the companyInfo"); };
 
-            return content;
+            return content; 
 
         }
 
@@ -52,7 +52,7 @@ namespace Services
             using HttpRequestMessage httpRequestMessage = new HttpRequestMessage()
             {
                 Method = HttpMethod.Get,
-                RequestUri = new Uri($"GetStockPriceQuote: https://finnhub.io/api/v1/quote?symbol={stockSymbol}&token={_token}")
+                RequestUri = new Uri($"https://finnhub.io/api/v1/quote?symbol={stockSymbol}&token={_token}")
             };
 
             using HttpResponseMessage response = await client.SendAsync(httpRequestMessage);

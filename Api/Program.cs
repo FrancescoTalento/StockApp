@@ -22,7 +22,7 @@ namespace Api
 
 
             builder.Services.AddScoped<IFinnhubService, FinnhubService>();
-            builder.Services.AddScoped<IStocksService, StockService>();
+            builder.Services.AddSingleton<IStocksService, StockService>();
 
             var app = builder.Build();
             app.UseStaticFiles();

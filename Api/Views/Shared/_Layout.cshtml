@@ -23,11 +23,12 @@
                     </div>
 
                     <div class="flex-1 pr" id="search-box-div">
+                        <form method="post" >
+                            <input type="search" class="search-text" placeholder="Search Stocks" name="stockSymbol" />
+                            <i class="fa-solid fa-gear"></i>
 
-                        <input type="search" class="search-text" placeholder="Search Stocks" name="SearchText" />
-                        <i class="fa-solid fa-gear"></i>
-
-                        <button class="button button-blue-back ml login-button">Login</button>
+                            <button type="submit" formaction="~/Trade/Index" class="button button-blue-back ml login-button">Login</button>
+                        </form>
                     </div>
                 </div>
 
@@ -36,7 +37,7 @@
 
             <div class="navbar mb">
                 <ul>
-                    @if (ViewBag.CurrentUrl == "~/Trade/Index")
+                    @if (ViewBag.CurrentUrl == "~/Trade/Index" )
                     {
                         <li><a asp-controller="Trade" asp-action="Index" class="nav-active">Trade</a></li>
                     }
